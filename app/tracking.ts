@@ -1,4 +1,5 @@
 export const GOOGLE_ADS_ID = "AW-17481704683";
+const GOOGLE_ADS_LEAD_CONVERSION = `${GOOGLE_ADS_ID}/_9E3CK-A3eocEOvJ9o9B`;
 
 declare global {
   interface Window {
@@ -28,9 +29,10 @@ export function trackFormLead(formType: "residential_quote" | "commercial_quote"
   if (typeof window === "undefined") return;
   const details = { ...pageDetails(), form_type: formType, lead_source: "website" };
   window.fbq?.("track", "Lead", details);
-  window.gtag?.("event", "generate_lead", {
-    send_to: GOOGLE_ADS_ID,
-    event_category: "conversion",
+  window.gtag?.("event", "conversion", {
+    send_to: GOOGLE_ADS_LEAD_CONVERSION,
+    value: 1.0,
+    currency: "USD",
     ...details,
   });
 }
